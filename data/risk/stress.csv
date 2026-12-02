@@ -1,0 +1,2 @@
+event,start_date,end_date,calendar_days,method,per_leg_mw,pnl_basis,submitted_leg_mwh,cleared_leg_mwh,gross_pnl,transaction_fees,pnl,pnl_extra_025,pnl_extra_050,pnl_extra_100,max_pnl_drawdown,worst_day_pnl,bounded_days
+september-2022-heat-wave,2022-09-01,2022-09-09,9,retrospective_parent_fallback,10,after_transaction_fees,37150.0000,31670.0000,-45410.2779,4024.8300,-49435.1079,-57352.6079,-65270.1079,-81105.1079,-582322.0709,-329706.2983,1
