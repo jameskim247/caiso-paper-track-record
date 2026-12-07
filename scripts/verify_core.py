@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_EVEN
 
 LA=ZoneInfo('America/Los_Angeles');UTC=dt.timezone.utc
+SUPPLEMENTAL_DAYS={'2026-11-17','2026-12-01'}
 def require(ok,message):
     if not ok:raise ValueError(message)
 def read(p):return json.loads(Path(p).read_text())
@@ -20,38 +21,42 @@ def current_freshness(pub,daily,bounds,proofs,first,start,last_bid,current):
             else local.date()-dt.timedelta(days=1), dt.date.fromisoformat(last_bid))
     data={r['date']:r for r in daily}; prices={b['date']:b for b in bounds}
     require(len(data)==len(daily) and len(prices)==len(bounds),'Duplicate current record day')
-    gap_day='2026-11-17';gap_bid='2026-11-16';gap=data.get(gap_day);b=prices.get(gap_day)
-    known_gap=False
-    if gap and b and gap.get('signal_date')==gap_bid and not gap.get('decision_proof_id') and gap_bid not in proofs:
-        known_gap=(gap['status']=='missing_decision' and b['net_lower']=='') or (
-            gap['status'] in ('settled','priced_bounded') and
-            b.get('evidence')=='historical_reconstruction' and b['net_lower']!='')
+    gaps={}
+    for day in sorted(SUPPLEMENTAL_DAYS):
+        bid=str(dt.date.fromisoformat(day)-dt.timedelta(days=1))
+        row,bound=data.get(day),prices.get(day)
+        if not row or not bound or row.get('signal_date')!=bid or row.get('decision_proof_id') or bid in proofs:
+            continue
+        reconstructed=(row['status'] in ('settled','priced_bounded') and
+                       bound.get('evidence')=='historical_reconstruction' and bound['net_lower']!='')
+        old_disclosed=(day=='2026-11-17' and row['status']=='missing_decision' and bound['net_lower']=='')
+        if reconstructed or old_disclosed:
+            gaps[day]={'bid_day':bid,'operating_day':day,'precutoff_decision':'missing','record':row['status']}
+    gap_bids={gap['bid_day'] for gap in gaps.values()}
     require(pub.get('state') in ('OBSERVING','ACTION_REQUIRED') and not pub.get('blocked_error_type'),
             'Unexpected or blocked publication state')
-    if pub['state']=='ACTION_REQUIRED':require(known_gap,'Unexplained publication action required')
+    if pub['state']=='ACTION_REQUIRED':require(gaps,'Unexplained publication action required')
     begin=dt.date.fromisoformat(start)
     for i in range(max(0,(due-begin).days+1)):
         day=str(begin+dt.timedelta(days=i))
-        if day==gap_bid and known_gap:continue
+        if day in gap_bids:continue
         require(proofs.get(day) is True,'Missing or late current decision proof')
     for row in daily:
         if (row['date']>=first and row['status'] in ('missing_decision','excluded_late_evidence')
                 and row.get('signal_date') and dt.date.fromisoformat(row['signal_date'])<=due):
-            require(row['date']==gap_day and known_gap,'Additional missing or late decision')
+            require(row['date'] in gaps,'Additional missing or late decision')
     mature=local.date()-dt.timedelta(days=1 if local.time().replace(tzinfo=None)>=dt.time(15,15) else 2)
     mature=min(mature,dt.date.fromisoformat(last_bid)+dt.timedelta(days=1))
     first_day=dt.date.fromisoformat(first)
     for i in range(max(0,(mature-first_day).days+1)):
         day=str(first_day+dt.timedelta(days=i));row=data.get(day);bound=prices.get(day)
         require(row is not None and bound is not None,'Missing mature record')
-        if day==gap_day and known_gap and row['status']=='missing_decision':continue
+        if day in gaps and row['status']=='missing_decision':continue
         require(bound['net_lower']!='','Mature result remains unverified')
     age=(current-dt.datetime.fromisoformat(pub['generated_utc'])).total_seconds()
     require(-300<=age<36*3600,'Publisher stale or timestamp in future')
-    return {'status':'current_with_disclosed_gap' if known_gap else 'current',
-            'historical_gaps':[{'bid_day':gap_bid,'operating_day':gap_day,
-                                'precutoff_decision':'missing',
-                                'record':gap['status']}] if known_gap else []}
+    return {'status':'current_with_disclosed_gap' if gaps else 'current','historical_gaps':list(gaps.values())}
+
 
 def mdd(values):
     total=peak=worst=0.
@@ -116,7 +121,7 @@ def _verify_expanded(root,require_current=False,current=None):
     required={'daily.csv','weekly.csv','monthly.csv','summary.csv','metrics_bounds.csv','source_anchor.json','publication.json'}
     require({p.relative_to(folder).as_posix() for p in folder.rglob('*') if p.is_file()}==required,'NETWORK unexpected or missing record file')
     for p in (root/'proof/core').rglob('*'):
-        if p.is_file():require(p.name in ['programme.json','history.json','identity.json','strict-awards.json','ranges.json','sizing-amendment.json','retrospective10.json','report-detail.json','cost-model.json','history10-aggregate.json'] and p.parent==root/'proof/core' or bool(re.fullmatch(r'(commitments|settlements)/\d{4}-\d{2}-\d{2}\.json',p.relative_to(root/'proof/core').as_posix())) or p.relative_to(root/'proof/core').as_posix()=='historical/2026-11-17.json' or bool(re.fullmatch(r'historical/(?:2026-10-(?:2[2-9]|3[01])|2026-11-(?:0[1-9]|1[0-5]))\.json',p.relative_to(root/'proof/core').as_posix())),'NETWORK unexpected proof file')
+        if p.is_file():require(p.name in ['programme.json','history.json','identity.json','strict-awards.json','ranges.json','sizing-amendment.json','retrospective10.json','report-detail.json','cost-model.json','history10-aggregate.json'] and p.parent==root/'proof/core' or bool(re.fullmatch(r'(commitments|settlements)/\d{4}-\d{2}-\d{2}\.json',p.relative_to(root/'proof/core').as_posix())) or p.relative_to(root/'proof/core').as_posix() in {'historical/'+day+'.json' for day in SUPPLEMENTAL_DAYS} or bool(re.fullmatch(r'historical/(?:2026-10-(?:2[2-9]|3[01])|2026-11-(?:0[1-9]|1[0-5]))\.json',p.relative_to(root/'proof/core').as_posix())),'NETWORK unexpected proof file')
     anchor=read(folder/'source_anchor.json');pub=read(folder/'publication.json');programme=read(root/'proof/core/programme.json')
     require(anchor['strategy']==pub['strategy']=='paper' and programme['strategy']=='NETWORK','NETWORK identity drift')
     require(anchor['quantity_multiplier']==10 and anchor['per_leg_mw']==10 and programme['per_leg_mw']==programme['quantity_multiplier']==5 and programme['funded_trading_enabled'] is False,'NETWORK mode or sizing changed')
@@ -195,7 +200,7 @@ def _verify_expanded(root,require_current=False,current=None):
         require(d['date'] in expected or d['date'] in recovery_dates or anchor.get('first_operating_day') and first<=d['date']<=programme['last_operating_day'],'NETWORK date outside registered cohorts')
         historical_post_start=d['date']>=first and b['evidence'] in ('historical_reconstruction','historical_reconstruction_network_fallback')
         if historical_post_start:
-            require(('2026-10-29'<=d['date']<='2026-11-15' or d['date']=='2026-11-17' and b['evidence']=='historical_reconstruction') and dt.date.fromisoformat(d['date'])<current.astimezone(LA).date(),'NETWORK retrospective date not authorized or incomplete')
+            require(('2026-10-29'<=d['date']<='2026-11-15' or d['date'] in SUPPLEMENTAL_DAYS and b['evidence']=='historical_reconstruction') and dt.date.fromisoformat(d['date'])<current.astimezone(LA).date(),'NETWORK retrospective date not authorized or incomplete')
             require(d['decision_proof_id']=='' and not (root/'proof/core/commitments'/(d['signal_date']+'.json')).exists(),'Retrospective row has a prospective commitment')
             require(b['net_lower']!='','NETWORK unverified retrospective row')
         else:
@@ -251,11 +256,18 @@ def _verify_expanded(root,require_current=False,current=None):
                 op_date=dt.date.fromisoformat(d['date'])
                 require(hours(op_date)!=24 or hours(op_date-dt.timedelta(days=1))!=24,'NETWORK no-bid calendar mismatch')
             else:
-                require(receipt['four_distinct_fmm_intervals'] is True and len(receipt['raw_zip_hashes'])==(4 if d['date']=='2026-11-17' else 2) and all(re.fullmatch('[0-9a-f]{64}',h) for h in receipt['raw_zip_hashes']),'NETWORK historical price source hashes')
+                require(receipt['four_distinct_fmm_intervals'] is True and len(receipt['raw_zip_hashes'])==(4 if d['date'] in SUPPLEMENTAL_DAYS else 2) and all(re.fullmatch('[0-9a-f]{64}',h) for h in receipt['raw_zip_hashes']),'NETWORK historical price source hashes')
             require(hashlib.sha256(''.join(receipt['raw_zip_hashes']).encode()).hexdigest()==d['source_proof_id'],'NETWORK historical source proof mismatch')
             parent={**receipt['cash'],'evidence':receipt['evidence'],'settlement_proof_id':receipt['independent_receipt_sha256']}
-            if d['date']=='2026-11-17':
+            if d['date'] in SUPPLEMENTAL_DAYS:
                 require(receipt.get('per_leg_mw')==10 and receipt.get('independent_source_captures')==2 and receipt.get('historical_prebid_input_proven') is False and d['sizing_basis']=='historical_reconstruction','NETWORK supplemental historical qualification missing')
+                if d['date']=='2026-12-01':
+                    prep=dt.datetime.fromisoformat(receipt['prepared_utc'])
+                    latest=dt.datetime.fromisoformat(receipt['latest_input_received_utc'])
+                    bid=dt.date.fromisoformat(d['signal_date'])
+                    op=dt.date.fromisoformat(d['date'])
+                    require(dt.datetime.combine(bid,dt.time(9,55),LA)<prep<dt.datetime.combine(op,dt.time(),LA)
+                            and latest<=prep,'Historical reconstruction timing differs')
                 scaled=parent
             else:
                 require(d['date'] in projection['days'],'Missing retrospective sizing projection')
