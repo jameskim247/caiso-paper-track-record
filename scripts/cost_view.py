@@ -53,7 +53,9 @@ def rate(day):
 def amount(x):return float(x.quantize(D('.0001'),rounding=ROUND_HALF_EVEN))
 
 def fields(name):
- base=(priced_records.COMPACT_DAILY if name=='daily.csv' else priced_records.COMPACT_SUMMARY if name=='summary.csv' else priced_records.COMPACT_PERIOD)
+ if name=='daily.csv':
+  return [name for name in priced_records.COMPACT_DAILY if name not in ('per_leg_mw','sizing_basis')]
+ base=priced_records.COMPACT_SUMMARY if name=='summary.csv' else priced_records.COMPACT_PERIOD
  return base[:-1]+EXTRA+['proof_id']
 
 def segments(root,history,alias):
@@ -147,15 +149,15 @@ def project(root,full,first,alias='core'):
    equity+=raw_net[day];peak=max(peak,equity);cumul[day]=(amount(equity),amount(equity-peak))
   prev=day
  dayrows=[]
+ daily_fields=[k for k in fields('daily.csv') if k!='proof_id']
  for src in modified:
-  row={k:src[k] for k in priced_records.COMPACT_DAILY if k!='proof_id'};day=src['date']
+  row={k:src[k] for k in daily_fields};day=src['date']
+  if src['sizing_basis'] in ('historical_reconstruction','historical_dst_replay'):
+   row['status']+='_historical' 
   row.update(cumulative_pnl=cumul[day][0] if day in cumul else '',pnl_drawdown=cumul[day][1] if day in cumul else '')
   if day in raw_net:
    row.update(pnl=amount(raw_net[day]),gross_pnl=amount(dec(src['strict_gross_pnl'])),awarded_mw=src['strict_cleared_mwh'],fill_rate=src['strict_fill_rate'])
   else:row['pnl']=''
-  q=dec(src['strict_cleared_mwh']) if day in raw_net else D(0)
-  row.update(pnl_basis='after_transaction_fees',transaction_fees=amount(fee_by_day[day]) if day in raw_net else '',
-             **{f'pnl_extra_{tag}':amount(raw_net[day]-q*x) if day in raw_net else '' for tag,x in [('025',D('.25')),('050',D('.50')),('100',D('1'))]})
   dayrows.append(records.proved(row))
  groups={}
  for grain in ('weekly','monthly'):
