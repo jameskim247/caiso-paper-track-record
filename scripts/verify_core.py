@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse,base64,csv,datetime as dt,hashlib,json,math,re
 from zoneinfo import ZoneInfo
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_EVEN
+import recovery_contract
 
 LA=ZoneInfo('America/Los_Angeles');UTC=dt.timezone.utc
 SUPPLEMENTAL_DAYS={'2026-11-17','2026-12-01'}
@@ -15,14 +16,16 @@ def finite(v):
 def close(a,b):return abs(float(a)-float(b))<1e-6
 
 def current_freshness(pub,daily,bounds,proofs,first,start,last_bid,current):
-    """Check current operation while explicitly reporting one known historical gap."""
+    """Check live decisions and disclose independently verified historical gaps."""
     local=current.astimezone(LA)
     due=min(local.date() if local.time().replace(tzinfo=None)>=dt.time(10)
             else local.date()-dt.timedelta(days=1), dt.date.fromisoformat(last_bid))
     data={r['date']:r for r in daily}; prices={b['date']:b for b in bounds}
     require(len(data)==len(daily) and len(prices)==len(bounds),'Duplicate current record day')
     gaps={}
-    for day in sorted(SUPPLEMENTAL_DAYS):
+    automatic={day for day,bound in prices.items() if day>=recovery_contract.FIRST
+               and bound.get('evidence')=='historical_reconstruction' and bound['net_lower']!=''}
+    for day in sorted(SUPPLEMENTAL_DAYS|automatic):
         bid=str(dt.date.fromisoformat(day)-dt.timedelta(days=1))
         row,bound=data.get(day),prices.get(day)
         if not row or not bound or row.get('signal_date')!=bid or row.get('decision_proof_id') or bid in proofs:
@@ -121,7 +124,7 @@ def _verify_expanded(root,require_current=False,current=None):
     required={'daily.csv','weekly.csv','monthly.csv','summary.csv','metrics_bounds.csv','source_anchor.json','publication.json'}
     require({p.relative_to(folder).as_posix() for p in folder.rglob('*') if p.is_file()}==required,'NETWORK unexpected or missing record file')
     for p in (root/'proof/core').rglob('*'):
-        if p.is_file():require(p.name in ['programme.json','history.json','identity.json','strict-awards.json','ranges.json','sizing-amendment.json','retrospective10.json','report-detail.json','cost-model.json','history10-aggregate.json'] and p.parent==root/'proof/core' or bool(re.fullmatch(r'(commitments|settlements)/\d{4}-\d{2}-\d{2}\.json',p.relative_to(root/'proof/core').as_posix())) or p.relative_to(root/'proof/core').as_posix() in {'historical/'+day+'.json' for day in SUPPLEMENTAL_DAYS} or bool(re.fullmatch(r'historical/(?:2026-10-(?:2[2-9]|3[01])|2026-11-(?:0[1-9]|1[0-5]))\.json',p.relative_to(root/'proof/core').as_posix())),'NETWORK unexpected proof file')
+        if p.is_file():require(p.name in ['programme.json','history.json','identity.json','strict-awards.json','ranges.json','sizing-amendment.json','retrospective10.json','report-detail.json','cost-model.json','history10-aggregate.json'] and p.parent==root/'proof/core' or bool(re.fullmatch(r'(commitments|settlements)/\d{4}-\d{2}-\d{2}\.json',p.relative_to(root/'proof/core').as_posix())) or p.relative_to(root/'proof/core').as_posix() in {'historical/'+day+'.json' for day in SUPPLEMENTAL_DAYS} or bool(re.fullmatch(r'historical/(?:2026-10-(?:2[2-9]|3[01])|2026-11-(?:0[1-9]|1[0-5]))\.json',p.relative_to(root/'proof/core').as_posix())) or recovery_contract.day_from_path(p.relative_to(root/'proof/core').as_posix()),'NETWORK unexpected proof file')
     anchor=read(folder/'source_anchor.json');pub=read(folder/'publication.json');programme=read(root/'proof/core/programme.json')
     require(anchor['strategy']==pub['strategy']=='paper' and programme['strategy']=='NETWORK','NETWORK identity drift')
     require(anchor['quantity_multiplier']==10 and anchor['per_leg_mw']==10 and programme['per_leg_mw']==programme['quantity_multiplier']==5 and programme['funded_trading_enabled'] is False,'NETWORK mode or sizing changed')
@@ -181,6 +184,11 @@ def _verify_expanded(root,require_current=False,current=None):
     recovery_dates=[(dt.date(2026,10,22)+dt.timedelta(days=i)).isoformat() for i in range(7)]
     recovery=[b for b in bounds if b['evidence']=='historical_reconstruction' and b['date'] in recovery_dates]
     require([r['date'] for r in recovery]==recovery_dates,'NETWORK reconstructed historical coverage changed')
+    automatic_files={day for path in (root/'proof/core/historical').glob('*.json')
+                     if (day:=recovery_contract.day_from_path('historical/'+path.name))}
+    require(automatic_files=={b['date'] for b in bounds if b['date']>=recovery_contract.FIRST
+                              and b['evidence']=='historical_reconstruction' and b['net_lower']!=''},
+            'Automatic historical proof and row inventories differ')
     for cost,fields in [('stress',['net_lower','net_upper']),('base',['base_net_lower','base_net_upper'])]:
         actual=[math.fsum(finite(b[field]) for b in historical) for field in fields]
         require(all(close(x,y) for x,y in zip(actual,anchor['historical_'+cost+'_net'])),'NETWORK historical total drift')
@@ -200,7 +208,8 @@ def _verify_expanded(root,require_current=False,current=None):
         require(d['date'] in expected or d['date'] in recovery_dates or anchor.get('first_operating_day') and first<=d['date']<=programme['last_operating_day'],'NETWORK date outside registered cohorts')
         historical_post_start=d['date']>=first and b['evidence'] in ('historical_reconstruction','historical_reconstruction_network_fallback')
         if historical_post_start:
-            require(('2026-10-29'<=d['date']<='2026-11-15' or d['date'] in SUPPLEMENTAL_DAYS and b['evidence']=='historical_reconstruction') and dt.date.fromisoformat(d['date'])<current.astimezone(LA).date(),'NETWORK retrospective date not authorized or incomplete')
+            require(('2026-10-29'<=d['date']<='2026-11-15' or d['date'] in SUPPLEMENTAL_DAYS and b['evidence']=='historical_reconstruction' or d['date'] in automatic_files)
+                    and dt.date.fromisoformat(d['date'])<current.astimezone(LA).date(),'NETWORK retrospective date not authorized or incomplete')
             require(d['decision_proof_id']=='' and not (root/'proof/core/commitments'/(d['signal_date']+'.json')).exists(),'Retrospective row has a prospective commitment')
             require(b['net_lower']!='','NETWORK unverified retrospective row')
         else:
@@ -256,10 +265,14 @@ def _verify_expanded(root,require_current=False,current=None):
                 op_date=dt.date.fromisoformat(d['date'])
                 require(hours(op_date)!=24 or hours(op_date-dt.timedelta(days=1))!=24,'NETWORK no-bid calendar mismatch')
             else:
-                require(receipt['four_distinct_fmm_intervals'] is True and len(receipt['raw_zip_hashes'])==(4 if d['date'] in SUPPLEMENTAL_DAYS else 2) and all(re.fullmatch('[0-9a-f]{64}',h) for h in receipt['raw_zip_hashes']),'NETWORK historical price source hashes')
+                require(receipt['four_distinct_fmm_intervals'] is True and len(receipt['raw_zip_hashes'])==(4 if d['date'] in SUPPLEMENTAL_DAYS|automatic_files else 2) and all(re.fullmatch('[0-9a-f]{64}',h) for h in receipt['raw_zip_hashes']),'NETWORK historical price source hashes')
             require(hashlib.sha256(''.join(receipt['raw_zip_hashes']).encode()).hexdigest()==d['source_proof_id'],'NETWORK historical source proof mismatch')
             parent={**receipt['cash'],'evidence':receipt['evidence'],'settlement_proof_id':receipt['independent_receipt_sha256']}
-            if d['date'] in SUPPLEMENTAL_DAYS:
+            if d['date'] in automatic_files:
+                require(recovery_contract.qualifies(receipt,d['date'],current)
+                        and d['sizing_basis']=='historical_reconstruction','Automatic historical proof failed qualification')
+                scaled=parent
+            elif d['date'] in SUPPLEMENTAL_DAYS:
                 require(receipt.get('per_leg_mw')==10 and receipt.get('independent_source_captures')==2 and receipt.get('historical_prebid_input_proven') is False and d['sizing_basis']=='historical_reconstruction','NETWORK supplemental historical qualification missing')
                 if d['date']=='2026-12-01':
                     prep=dt.datetime.fromisoformat(receipt['prepared_utc'])
