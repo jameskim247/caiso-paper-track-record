@@ -25,6 +25,12 @@ January 1, 2024–December 7, 2026 · 1,072 priced days
 | 2026 through December 7 | $2,963,493 |
 | **Total** | **$10,796,278** |
 
+### Annualized daily P&L Sharpe
+
+**5.711** · January 1, 2024–November 30, 2026 · 1,065 published daily observations.
+
+Calculated as mean daily modeled dollar P&L divided by its sample standard deviation, multiplied by √365, with a zero benchmark. This comparison period uses the published ledger's valuation conventions and P&L after modeled transaction fees. [Calculation source](https://github.com/jameskim247/caiso-paper-track-record/blob/dcbe07ea9a769af7eba53036a582bfef4eff4cf0/data/core/daily.csv)
+
 **Basis.** Hypothetical paper results, not executed trades. The ledger combines retrospective research and forward paper observations. P&L deducts modeled CAISO transaction fees only; other settlement charges and credits, market impact, financing and fixed costs are excluded. Tied bids assume no award. Drawdown is calculated across the displayed daily modeled P&L. Annual figures are independently rounded. [Fee assumptions](data/docs/fees.md)
 
 ## Data and verification

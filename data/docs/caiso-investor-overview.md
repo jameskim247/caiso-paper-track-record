@@ -16,6 +16,12 @@ At a modeled **10 MW per leg**, the fixed January 2024–October 21, 2026 histor
 
 *The chart uses only January 1, 2024–October 21, 2026. Cumulative P&L and drawdown are recomputed within that fixed sample from a zero opening balance. Derived [chart data](assets/caiso-historical-performance-data.csv) accompanies this overview. [1]*
 
+## Annualized daily P&L Sharpe: comparison update
+
+**5.711** for **January 1, 2024–November 30, 2026**, using **1,065 published daily observations**. Updated December 9, 2026. [7]
+
+The calculation divides mean daily modeled dollar P&L by its sample standard deviation and multiplies by √365, with a zero benchmark. It uses the current ledger's valuation conventions and P&L after modeled transaction fees. This comparison update has its own date window; the historical dollar exhibits retain their January 2024–October 21, 2026 snapshot. [7]
+
 ## Why evaluate this opportunity
 
 **A defined market and a specific research product.** CAISO convergence bids create financial exposure to the difference between day-ahead and real-time prices without a physical delivery position. Virtual supply earns the day-ahead price less the real-time price; virtual demand earns the reverse. The proposed product is a daily portfolio of locations, directions, hours and quantities, delivered under agreed operating rules. Market participation requires the appropriate Scheduling Coordinator arrangements. [5]
@@ -156,5 +162,7 @@ The snapshot calculations use the daily ledger and current cost model. Preserved
 4. [Heat-wave interpretation](assets/snapshot-2026-11-18/data/risk/stress.md) · [Event totals](assets/snapshot-2026-11-18/data/risk/stress.csv) · [Daily event cash flows](assets/snapshot-2026-11-18/data/risk/stress_daily.csv).
 5. CAISO: [Convergence bidding](https://www.caiso.com/market-operations/products-services/convergence-bidding).
 6. [CurrentIQ team and partnership background in the ERCOT overview](https://github.com/jameskim247/ptp-track-record/blob/b8cdecd52e2c6e404a799c6909ca51af5199dd4c/data/docs/ercot-investor-overview.md).
+
+7. [Daily ledger for the Sharpe comparison](https://github.com/jameskim247/caiso-paper-track-record/blob/dcbe07ea9a769af7eba53036a582bfef4eff4cf0/data/core/daily.csv), January 1, 2024–November 30, 2026, using the published valuation conventions.
 
 *Research and partnership discussion material. Hypothetical results do not establish future performance. No investment terms, verified all-in net profit or capital-return forecast are presented.*
