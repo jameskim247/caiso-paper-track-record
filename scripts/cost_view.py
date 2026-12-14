@@ -8,7 +8,7 @@ import hashlib,json,math
 import priced_records,records
 
 VERSION='transaction-fees-v1'
-RATES=(('2024-01-01','2024-12-31','0.1376'),('2025-01-01','2025-12-31','0.1615'),('2026-01-01','2026-09-30','0.1416'),('2026-10-01','2026-12-31','0.1216'))
+RATES=(('2024-01-01','2024-12-31','0.1376'),('2025-01-01','2025-12-31','0.1615'),('2026-01-01','2026-09-30','0.1416'),('2026-10-01','2026-12-31','0.1216'),('2027-01-01','2027-12-31','0.1375'))
 POLICY={'schema':VERSION,'meaning':'P&L after CAISO market-services and bid-segment fees only; other settlement adjustments unavailable',
         'market_services_rates':[{'start':a,'end':b,'usd_per_cleared_leg_mwh':c} for a,b,c in RATES],
         'segment_usd':'0.005','incremental_cost_per_leg_mwh':['0.25','0.50','1.00'],
@@ -16,7 +16,8 @@ POLICY={'schema':VERSION,'meaning':'P&L after CAISO market-services and bid-segm
         'rate_source':'https://www.caiso.com/documents/grid-management-charge-rates-2004-2026-effective-january-1-2026.pdf',
         'october_2026_rate_source':'https://www.caiso.com/notices/adjustment-to-gmc-rates-and-weim-administrative-fees-effective-trade-date-10-1-26',
         'segment_source':'https://www.caiso.com/documents/cg-cc-4515-gmc-bid-transaction-fee.docx',
-        'rates_after_2026':'unknown_fail_closed'}
+        'january_2027_rate_source':'https://www.caiso.com/documents/2027-final-revenue-requirement-project-budget-and-grid-management-charge-rates-dec-09-2026.pdf#page=48',
+        'rates_after_2027':'unknown_fail_closed'}
 EXTRA=['pnl_basis','transaction_fees','pnl_extra_025','pnl_extra_050','pnl_extra_100']
 D=Decimal
 
@@ -32,12 +33,13 @@ P&L is hypothetical and shown after modeled CAISO Market Services and bid-segmen
 | 2025 | $0.1615 |
 | Jan–Sep 2026 | $0.1416 |
 | Oct–Dec 2026 | $0.1216 |
+| 2027 | $0.1375 |
 
-The model adds $0.005 per submitted positive bid segment. The $0.25, $0.50 and $1.00 per cleared leg-MWh cases are additional execution-cost sensitivities, not quotes, and also exclude unavailable settlements. Fixed business expenses and financing are excluded. Rates after 2026 require a verified update.
+The model adds $0.005 per submitted positive bid segment. The $0.25, $0.50 and $1.00 per cleared leg-MWh cases are additional execution-cost sensitivities, not quotes, and also exclude unavailable settlements. Fixed business expenses and financing are excluded. The 2027 rate applies from January 1 until a verified revision. Rates after 2027 require a verified update.
 
 Historical 10 MW results are price-taking, post-selection scenarios; actual price impact is unknown. Tied awards assume no quantity clears at equality. The sealed November 16, 2026 decision retains 5 MW. The 2022 risk test uses a retrospective parent fallback; its historical input publication times and frozen network and weather features are not proven.
 
-Sources: [CAISO historical rates](https://www.caiso.com/documents/grid-management-charge-rates-2004-2026-effective-january-1-2026.pdf) and [October 2026 rate adjustment](https://www.caiso.com/notices/adjustment-to-gmc-rates-and-weim-administrative-fees-effective-trade-date-10-1-26).
+See [CAISO historical rates](https://www.caiso.com/documents/grid-management-charge-rates-2004-2026-effective-january-1-2026.pdf), [October 2026 rate adjustment](https://www.caiso.com/notices/adjustment-to-gmc-rates-and-weim-administrative-fees-effective-trade-date-10-1-26) and [2027 charges, pp. 48–49](https://www.caiso.com/documents/2027-final-revenue-requirement-project-budget-and-grid-management-charge-rates-dec-09-2026.pdf#page=48).
 '''
 
 def require(x,m):
