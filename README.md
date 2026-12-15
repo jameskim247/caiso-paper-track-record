@@ -15,7 +15,7 @@ Simulated P&L in USD after modeled costs.
 
 | Year | P&L | Maximum drawdown | Worst day |
 |---|---:|---:|---:|
-| 2023 | — | — | — |
+| 2023 | Unavailable | N/A | N/A |
 | 2024 | $5,010,037 | -$203,252 | -$96,956 |
 | 2025 | $2,822,749 | -$191,748 | -$91,404 |
 | 2026 | $3,034,827 | -$189,802 | -$174,508 |
@@ -24,7 +24,7 @@ Simulated P&L in USD after modeled costs.
 
 Market prices, liquidity and execution costs can change results. Losses can exceed the drawdown shown.
 
-Only reported amounts enter totals. Blank values are unavailable. Estimates may be revised. Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdowns reset each January.
+No verified 2023 results. Coverage begins in January 2024. Estimates may be revised. Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdowns reset each January.
 
 ## Data
 
