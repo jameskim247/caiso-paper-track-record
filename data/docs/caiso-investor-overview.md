@@ -20,6 +20,10 @@ Simulated P&L in USD after modeled costs.
 | 2025 | $2,822,749 | -$191,748 | -$91,404 |
 | 2026 | $3,034,827 | -$189,802 | -$174,508 |
 
+## Coverage
+
+Blank amounts are pending and excluded from totals. A zero is a reported result. Each period shows reported days and calendar days within the dates shown. Partial periods include only reported days.
+
 ## Risk
 
 Market prices, liquidity and execution costs can change results. Losses can exceed the drawdown shown.
