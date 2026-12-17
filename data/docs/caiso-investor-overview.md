@@ -1,13 +1,13 @@
 # CurrentIQ | CAISO Convergence Trading
 
-Jan 1, 2024 to Dec 15, 2026 · 1,080 daily observations  
+Jan 1, 2024 to Dec 16, 2026 · 1,081 daily observations  
 Simulated P&L in USD after modeled costs.
 
 [Investor brief (PDF)](currentiq-caiso-investor-brief.pdf) · [Repository](../../README.md)
 
 | Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
 |---:|---:|---:|---:|
-| **$10,854,828** | **5.718** | **-$203,252** | **-$174,508** |
+| **$10,833,994** | **5.703** | **-$203,252** | **-$174,508** |
 
 ![Cumulative P&L and drawdown](assets/performance.svg)
 
@@ -18,7 +18,7 @@ Simulated P&L in USD after modeled costs.
 | 2023 | Unavailable | N/A | N/A |
 | 2024 | $5,010,037 | -$203,252 | -$96,956 |
 | 2025 | $2,822,749 | -$191,748 | -$91,404 |
-| 2026 | $3,022,042 | -$189,802 | -$174,508 |
+| 2026 | $3,001,208 | -$189,802 | -$174,508 |
 
 ## Coverage
 
