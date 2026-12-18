@@ -1,7 +1,8 @@
 # CurrentIQ | CAISO Convergence Trading
 
-Jan 1, 2024 to Dec 16, 2026 · 1,081 daily observations  
-Simulated P&L in USD after modeled costs.
+Jan 1, 2024 to Dec 16, 2026 · 1,081 daily observations
+
+Simulated P&L in USD.
 
 [Investor brief (PDF)](data/docs/currentiq-caiso-investor-brief.pdf) · [Investor overview](data/docs/caiso-investor-overview.md)
 
@@ -13,25 +14,17 @@ Simulated P&L in USD after modeled costs.
 
 ## Annual results
 
-| Year | P&L | Maximum drawdown | Worst day |
-|---|---:|---:|---:|
-| 2023 | Unavailable | N/A | N/A |
-| 2024 | $5,010,037 | -$203,252 | -$96,956 |
-| 2025 | $2,822,749 | -$191,748 | -$91,404 |
-| 2026 | $2,954,192 | -$189,802 | -$174,508 |
+| Year | P&L | Sharpe | Max drawdown | Worst day | Required capital | ROC |
+|---|---:|---:|---:|---:|---:|---:|
+| 2023 | Unavailable | N/A | N/A | N/A | N/A | N/A |
+| 2024 | $5,010,036.70 | 6.967 | -$203,252 | -$96,956 | $829,913.84 | 618.71% |
+| 2025 | $2,822,748.89 | 5.087 | -$191,748 | -$91,404 | $696,198.33 | 415.65% |
+| 2026 YTD | $2,954,192.04 | 4.841 | -$189,802 | -$174,508 | $575,361.35 | 522.88% |
 
-## Coverage
+Capital includes operating cash and a risk reserve. ROC includes 4% annual interest on available cash.
 
-Blank amounts are pending and excluded from totals. A zero is a reported result. Each period shows reported days and calendar days within the dates shown. Partial periods include only reported days.
-
-The July 29, 2026 market ran without virtual bidding. Modeled awards and fees are zero.
-
-## Risk
-
-Market prices, liquidity and execution costs can change results. Losses can exceed the drawdown shown.
-
-No verified 2023 results. Coverage begins in January 2024. Estimates may be revised. Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdowns reset each January.
+Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdowns reset each January.
 
 ## Data
 
-[Daily](data/core/daily.csv) · [Weekly](data/core/weekly.csv) · [Monthly](data/core/monthly.csv) · [Annual](data/core/summary.csv)
+[Daily](data/core/daily.csv) · [Weekly](data/core/weekly.csv) · [Monthly](data/core/monthly.csv) · [Annual](data/core/summary.csv) · [Capital and ROC](data/core/capital.csv) · [Performance](data/core/performance.csv)
