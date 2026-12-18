@@ -13,20 +13,18 @@ Simulated P&L in USD after modeled costs.
 
 ## Annual results
 
-| Year | P&L | Maximum drawdown | Worst day | Required capital | ROC |
-|---|---:|---:|---:|---:|---:|
-| 2023 | Unavailable | N/A | N/A | N/A | N/A |
-| 2024 | $5,010,037 | -$203,252 | -$96,956 | Pending | Pending |
-| 2025 | $2,822,749 | -$191,748 | -$91,404 | Pending | Pending |
-| 2026 | $2,954,192 | -$189,802 | -$174,508 | Pending | Pending |
+| Year | P&L | Maximum drawdown | Worst day |
+|---|---:|---:|---:|
+| 2023 | Unavailable | N/A | N/A |
+| 2024 | $5,010,037 | -$203,252 | -$96,956 |
+| 2025 | $2,822,749 | -$191,748 | -$91,404 |
+| 2026 | $2,954,192 | -$189,802 | -$174,508 |
 
 ## Coverage
 
 Blank amounts are pending and excluded from totals. A zero is a reported result. Each period shows reported days and calendar days within the dates shown. Partial periods include only reported days.
 
-Required capital covers operating needs plus twice maximum drawdown. ROC includes 4% annual interest on available cash. Trading P&L excludes interest.
-
-Simulated fills exclude own-price impact. Executable depth remains unverified. CAISO ran July 29, 2026 without virtual bids. Modeled awards and fees are zero.
+The July 29, 2026 market ran without virtual bidding. Modeled awards and fees are zero.
 
 ## Risk
 
