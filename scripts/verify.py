@@ -56,15 +56,15 @@ def window(a,g):
 def rollups(daily,spp):
     for name in ['weekly','monthly','summary']:
         for a,g in zip(rows(name),groups(daily,name),strict=True):
+            require('status' not in a and 'classification' not in a,'aggregate schema')
             v,n=window(a,g)
             if spp:
                 settlement_period(a,g,v,n)
                 continue
             require(int(a['reported_days'])==len(v),'priced dates')
             if v:
-                state=('estimated' if n else 'reported') if len(v)==len(g) else ('partial_estimated' if n else 'partial')
-                require(a['status']==state and (num(a['pnl']),num(a['worst_day']),num(a['max_drawdown']))==(sum(v),min(v),drawdown(v)),'aggregate '+name)
-            else:require({a['status']}=={r['status'] for r in g} and not any(a[k] for k in ('pnl','worst_day','max_drawdown')),'empty period')
+                require((num(a['pnl']),num(a['worst_day']),num(a['max_drawdown']))==(sum(v),min(v),drawdown(v)),'aggregate '+name)
+            else:require(len({r['status'] for r in g})==1 and not any(a[k] for k in ('pnl','worst_day','max_drawdown')),'empty period')
 def accounts(detail,annual):
     for a,g in zip(annual,groups(detail,'summary'),strict=True):
         v,n=window(a,g)
