@@ -8,7 +8,7 @@ Simulated P&L in USD.
 
 | Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
 |---:|---:|---:|---:|
-| **$10,780,915** | **5.669** | **-$203,252** | **-$174,508** |
+| **$10,778,024** | **5.666** | **-$203,252** | **-$174,508** |
 
 ![Cumulative P&L and drawdown](assets/performance.svg)
 
@@ -19,7 +19,7 @@ Simulated P&L in USD.
 | 2023 | Unavailable | N/A | N/A | N/A | N/A | N/A |
 | 2024 | $5,010,036.70 | 6.967 | -$203,252 | -$96,956 | $829,913.84 | 618.71% |
 | 2025 | $2,822,748.89 | 5.087 | -$191,748 | -$91,404 | $696,198.33 | 415.65% |
-| 2026 YTD | $2,948,129.45 | 4.809 | -$189,802 | -$174,508 | $575,361.35 | 522.01% |
+| 2026 YTD | $2,945,238.15 | 4.802 | -$189,802 | -$174,508 | $575,361.35 | 521.50% |
 
 Capital includes operating cash and a risk reserve. ROC includes 4% annual interest on available cash.
 
@@ -28,3 +28,5 @@ Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdo
 ## Data
 
 [Daily](../core/daily.csv) · [Weekly](../core/weekly.csv) · [Monthly](../core/monthly.csv) · [Annual](../core/summary.csv) · [Capital and ROC](../core/capital.csv) · [Performance](../core/performance.csv)
+
+Retrospective simulations for missed submissions on 2026-12-17, 2026-12-19. Included in modeled results.
