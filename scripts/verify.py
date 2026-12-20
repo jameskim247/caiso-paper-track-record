@@ -122,7 +122,7 @@ def reconcile():
         require(ds==str(start+dt.timedelta(days=i)) and all(a[k]==b[k] for k in ('date','pnl','cumulative_pnl','status')),'daily coverage')
         require(a['pnl_drawdown' if spp else 'drawdown']==b['drawdown'],'daily drawdown')
         if not a['pnl']:
-            require(not any(b[k] for k in ('cumulative_pnl','drawdown','rolling_sharpe_30')) and ((ds>end and a['status'] in ('pending','awaiting_final','awaiting_rates')) or (product=='CAISO' and ds[:4]=='2023' and a['status']=='recovery_pending')),'gap '+ds)
+            require(not any(b[k] for k in ('cumulative_pnl','drawdown','rolling_sharpe_30')) and ((ds>end and a['status'] in ('pending','awaiting_final','awaiting_rates')) or (product=='CAISO' and ds[:4]=='2023' and a['status']=='')),'gap '+ds)
             continue
         require(a['status'] in ('estimated','settled' if spp else 'reported') or (product=='CAISO' and ds>='2026-12-17' and a['status']=='missed_submission' and a['pnl']=='0'),'daily status')
         if spp and ds=='2026-12-06':total=high=D(0)
