@@ -1,6 +1,6 @@
 # CurrentIQ | CAISO Convergence Trading
 
-Jan 1, 2024 to Dec 23, 2026 · 1,088 daily observations
+Jan 1, 2024 to Dec 24, 2026 · 1,089 daily observations
 
 Simulated P&L in USD.
 
@@ -8,7 +8,7 @@ Simulated P&L in USD.
 
 | Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
 |---:|---:|---:|---:|
-| **$10,807,869** | **5.671** | **-$203,252** | **-$174,508** |
+| **$10,779,091** | **5.650** | **-$203,252** | **-$174,508** |
 
 ![Cumulative P&L and drawdown](assets/performance.svg)
 
@@ -19,7 +19,7 @@ Simulated P&L in USD.
 | 2023 | Unavailable | N/A | N/A | N/A | N/A | N/A |
 | 2024 | $5,010,036.70 | 6.967 | -$203,252 | -$96,956 | $829,913.84 | 618.71% |
 | 2025 | $2,822,748.89 | 5.087 | -$191,748 | -$91,404 | $696,198.33 | 415.65% |
-| 2026 YTD | $2,975,083.43 | 4.822 | -$189,802 | -$174,508 | $575,361.35 | 526.93% |
+| 2026 YTD | $2,946,305.72 | 4.760 | -$189,802 | -$174,508 | $575,361.35 | 521.99% |
 
 Capital includes operating cash and a risk reserve. ROC includes 4% annual interest on available cash.
 
