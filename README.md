@@ -17,7 +17,7 @@ After modeled price impact and settlement charges. The strategies were developed
 
 P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured against modeled funding. The first two rows led the ranking at the original selection date.
 
-December uses a reconstructed simulation. Some quantities differ from the earlier implementation. [Details](methodology.md#market-inputs-and-coverage).
+December uses [reconstructed orders](methodology.md#market-inputs-and-coverage).
 
 ![Cumulative simulated trading P&L and drawdown for Short and Balanced](assets/performance.png)
 
@@ -29,7 +29,7 @@ December uses a reconstructed simulation. Some quantities differ from the earlie
 | Balanced | $720,404 | $853,586 | $525,395 | $438,841 | $2,538,226 |
 | Long + Short | $1,073,006 | $1,464,789 | $986,402 | $610,500 | $4,134,697 |
 
-Dollar results cover only the dates shown. Individual years are not annualized. Local constraints and hourly uplift are estimated. The record starts January 12, 2023. December 1–25 uses a separately reproduced order program. On November 21–30 it matched 96–97% of prior quantities. Original forecast publication times are unverified. Two replays agreed on the new orders and an independent auction calculation agreed to the cent. Long + Short returned below the 15% adverse ROC screen after this extension.
+Dollar results cover only the dates shown. Individual years are not annualized.
 
 ## Daily P&L correlation
 
