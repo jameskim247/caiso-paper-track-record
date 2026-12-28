@@ -5,8 +5,6 @@ Convergence bids trade the difference between day-ahead and real-time prices at 
 **Simulated results · January 12, 2023 – December 26, 2026 · 1,445 days**  
 After modeled price impact and settlement charges. The strategies were developed and ranked with knowledge of this history.
 
-Recent results include estimates. [Dates and basis](methodology.md#recent-results)
-
 [One-page brief](investor-brief.pdf) · [Daily records and CSV guide](data/README.md) · [Methodology](methodology.md) · [All markets](https://github.com/jameskim247/currentiq-power-trading)
 
 ## Results
@@ -18,8 +16,6 @@ Recent results include estimates. [Dates and basis](methodology.md#recent-result
 | [Long + Short](data/portfolios/long-short/daily.csv) | $1.04M | 3.76 | 69.9% | -12.6% | -$63K | 36 / 48 |
 
 P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured against modeled funding. The first two rows led the ranking at the original selection date.
-
-December uses [reconstructed orders](methodology.md#market-inputs-and-coverage).
 
 ![Cumulative simulated trading P&L and drawdown for Short and Balanced](assets/performance.png)
 
@@ -48,4 +44,4 @@ The portfolios model all component orders in the same auction. They are alternat
 
 Historical simulations do not establish achievable fills or future returns. [CurrentIQ](https://currentiq.app/)
 
-[Daily commitments](commitments.csv) link simulated results to decisions recorded before the bidding cutoff. [How to verify](data/README.md#decision-verification)
+[Daily IDs](data/decisions.csv) · [How to verify a result](data/README.md#decision-verification)

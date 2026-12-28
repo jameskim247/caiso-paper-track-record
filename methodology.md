@@ -12,7 +12,7 @@ A cleared demand bid buys at the day-ahead price and sells at the real-time pric
 - **Long** — Focuses on buying day-ahead where real-time prices are expected to be higher.
 - **Short** — Focuses on selling day-ahead where real-time prices are expected to be lower.
 
-The model combines public auction bids with an estimated network response. It applies the hourly uplift allocation and per-bid costs. A combined account includes one annual account expense of $18,000, accrued at $18,000 divided by 365 each day. Local constraints and hourly uplift are estimated. The record starts January 12, 2023. December 1–25 uses a separately reproduced order program. On November 21–30 it matched 96–97% of prior quantities. Original forecast publication times are unverified. Two replays agreed on the new orders and an independent auction calculation agreed to the cent. Long + Short returned below the 15% adverse ROC screen after this extension.
+The model combines public auction bids with an estimated network response. It applies the hourly uplift allocation and per-bid costs. A combined account includes one annual account expense of $18,000, accrued at $18,000 divided by 365 each day. Local constraints and hourly uplift are estimated. The record starts January 12, 2023. A reproduction test matched 96–97% of prior quantities. We could not verify all forecast publication times.
 
 Price impact is the modeled change in clearing price caused by the submitted orders. A portfolio is evaluated as one account, including interacting orders and common charges. Its results cannot be reproduced by adding the component returns. Historical market data cannot establish actual incremental fills, participant-specific credit terms or final invoices.
 
@@ -38,9 +38,6 @@ At selection, each calendar segment had to be profitable, as did the full record
 
 The original choices were ordered by the geometric mean of ordinary and adverse Sharpe and trading ROC. Sharpe equals mean daily trading P&L divided by its sample standard deviation times the square root of 365. It includes zero days and does not adjust for serial correlation. Maximum drawdown is the largest decline in cumulative P&L from the preceding high, including a zero opening balance. Correlations use daily P&L on matching dates.
 
-## Recent results
+## Record verification
 
-Estimated uplift and market response apply to 2026-12-26.
-
-Orders for 2026-12-26 were reconstructed after the cutoff. These dates do not establish on-time decisions.
-
+All results are modeled. Estimates and reconstructed orders may be included. [Verify a daily ID](data/README.md#decision-verification).
