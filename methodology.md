@@ -2,7 +2,7 @@
 
 [Results](README.md) · [Investor brief](investor-brief.pdf) · [CSV definitions](data/README.md)
 
-**Simulation · January 12, 2023 – December 28, 2026**. These results replace the previous reporting format. Changes to strategy selection, sizing, clearing and charges make earlier series unsuitable for splicing into this record.
+**Simulation · January 12, 2023 – December 29, 2026**. These results replace the previous reporting format. Changes to strategy selection, sizing, clearing and charges make earlier series unsuitable for splicing into this record.
 
 ## Market inputs and coverage
 
@@ -22,9 +22,9 @@ For the reference size, operating funding is the greater of a $1M planning floor
 
 | Choice | Operating | Reserve | Funding | Adverse P&L / year | Adverse Sharpe | Adverse ROC |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Short | $1,000,000 | $374,513 | $1,374,513 | $279,751 | 1.72 | 18.71% |
-| Balanced | $1,000,000 | $293,435 | $1,293,435 | $255,078 | 1.78 | 17.57% |
-| Long + Short | $1,118,809 | $374,999 | $1,493,808 | $256,358 | 1.06 | 13.59% |
+| Short | $1,000,000 | $374,513 | $1,374,513 | $279,121 | 1.72 | 18.66% |
+| Balanced | $1,000,000 | $293,435 | $1,293,435 | $255,236 | 1.78 | 17.58% |
+| Long + Short | $1,118,809 | $374,999 | $1,493,808 | $253,873 | 1.05 | 13.46% |
 
 Annualized trading ROC equals average daily trading P&L times 365 divided by modeled funding. Calendar returns use each period’s actual P&L over that same fixed denominator. Figures exclude interest, financing, business overhead, taxes, management fees and partner compensation. The adverse sensitivity uses a funding denominator at least as large as the reference case.
 
