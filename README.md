@@ -2,7 +2,7 @@
 
 Convergence bids trade the difference between day-ahead and real-time prices at California locations.
 
-**Simulated results · January 12, 2023 – December 30, 2026 · 1,449 days**  
+**Simulated results · January 12, 2023 – December 31, 2026 · 1,450 days**  
 After modeled price impact and settlement charges. The strategies were developed and ranked with knowledge of this history.
 
 [One-page brief](investor-brief.pdf) · [Daily records and CSV guide](data/README.md) · [Methodology](methodology.md) · [All markets](https://github.com/jameskim247/currentiq-power-trading)
@@ -11,7 +11,7 @@ After modeled price impact and settlement charges. The strategies were developed
 
 | Choice | P&L / year | Sharpe | ROC | Max drawdown | Worst day | Positive months |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **[Short](data/strategies/short/daily.csv)** | $695K | 3.71 | 50.6% | -13.6% | -$62K | 37 / 48 |
+| **[Short](data/strategies/short/daily.csv)** | $696K | 3.72 | 50.6% | -13.6% | -$62K | 37 / 48 |
 | **[Balanced](data/strategies/balanced/daily.csv)** | $640K | 3.95 | 49.5% | -11.3% | -$64K | 40 / 48 |
 | [Long + Short](data/portfolios/long-short/daily.csv) | $1.04M | 3.75 | 69.6% | -12.6% | -$63K | 36 / 48 |
 
@@ -21,11 +21,11 @@ P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured aga
 
 ## Trading P&L by year
 
-| Choice | 2023 | 2024 | 2025 | 2026 to Dec 30 | Total |
+| Choice | 2023 | 2024 | 2025 | 2026 to Dec 31 | Total |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Short | $648,066 | $1,103,850 | $639,549 | $368,932 | $2,760,397 |
-| Balanced | $720,404 | $853,586 | $525,395 | $440,494 | $2,539,879 |
-| Long + Short | $1,073,006 | $1,464,789 | $986,402 | $603,773 | $4,127,970 |
+| Short | $648,066 | $1,103,850 | $639,549 | $372,933 | $2,764,398 |
+| Balanced | $720,404 | $853,586 | $525,395 | $441,964 | $2,541,349 |
+| Long + Short | $1,073,006 | $1,464,789 | $986,402 | $606,764 | $4,130,961 |
 
 Dollar results cover only the dates shown. Individual years are not annualized.
 
